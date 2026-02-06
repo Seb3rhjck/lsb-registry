@@ -5,3 +5,4 @@ Scope: AST semantic model for LayerStylesBase (.lyc → .lsb)
 Status: Approved
 Purpose: Define canonical abstract syntax tree for LSB family
 Legal-ID: LSB/AST/20260206/001
+Languages: es, en, zh
