@@ -1,0 +1,25 @@
+{
+  "chain_id": "LSB-RE-20260206-0001-AST-SPEC",
+  "genesis": {
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "timestamp": "2026-02-06T00:00:00Z",
+    "type": "GENESIS"
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "version": "REV1-FROZEN",
+      "hash": "7a3f9e2b8c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "timestamp": "2026-02-06T14:32:00Z",
+      "author": "Balthier",
+      "action": "FROZEN-DESIGN",
+      "git_commit": "f3a9b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      "signature": null
+    }
+  ],
+  "verification": {
+    "command": "sha3sum -c hashes/LSB-RE-20260206-0001-AST-SPEC.sha3",
+    "expected": "7a3f9e2b8c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9  specs/LSB-RE-20260206-0001-AST-SPEC.en.md"
+  }
+}
