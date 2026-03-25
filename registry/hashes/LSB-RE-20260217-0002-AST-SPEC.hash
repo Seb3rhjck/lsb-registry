@@ -1,0 +1,8 @@
+Hash: LSB-RE-20260217-0002-AST-SPEC
+Date: 2026-02-17
+Author: Sebastian Ordoñez (Balthier)
+Scope: AST semantic model for LayerStylesBase (.lyc → .lsb) - STABLE v0.2
+Status: COMPLETED-STABLE
+Purpose: Define and implement canonical abstract syntax tree for LSB family with critical bug fixes
+Legal-ID: LSB/AST/20260217/002
+Languages: es, en, zh

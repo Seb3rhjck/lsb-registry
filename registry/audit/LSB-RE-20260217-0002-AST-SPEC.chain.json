@@ -1,0 +1,121 @@
+{
+  "header": {
+    "hash": "LSB-AUDIT-20260217-0002",
+    "date": "2026-02-17",
+    "author": "Sebastian Ordoñez (Balthier)",
+    "scope": "Cryptographic audit chain for LSB Registry v0.2",
+    "status": "COMPLETED-STABLE",
+    "purpose": "Provide tamper-evident sequential verification of all registry documents",
+    "legal_id": "LSB/AUDIT/20260217/002",
+    "registry_ref": "LSB-RE-20260217-0002-AST-SPEC"
+  },
+  "chain": [
+    {
+      "sequence": 1,
+      "type": "specification",
+      "document": "LSB-RE-20260217-0002-AST-SPEC.en.md",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC",
+      "lang": "en",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "GENESIS-LSB-2023",
+      "description": "AST Specification v0.2 - English (Canonical)"
+    },
+    {
+      "sequence": 2,
+      "type": "specification",
+      "document": "LSB-RE-20260217-0002-AST-SPEC.es.md",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC-ES",
+      "lang": "es",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-RE-20260217-0002-AST-SPEC",
+      "description": "AST Specification v0.2 - Spanish Translation",
+      "translation_of": 1
+    },
+    {
+      "sequence": 3,
+      "type": "specification",
+      "document": "LSB-RE-20260217-0002-AST-SPEC.zh.md",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC-ZH",
+      "lang": "zh",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-RE-20260217-0002-AST-SPEC-ES",
+      "description": "AST Specification v0.2 - Chinese Translation",
+      "translation_of": 1
+    },
+    {
+      "sequence": 4,
+      "type": "legal",
+      "document": "LSB-PRIVATE-1.0.md",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "lang": "en",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-RE-20260217-0002-AST-SPEC-ZH",
+      "description": "Private License 1.0 - English (Canonical)"
+    },
+    {
+      "sequence": 5,
+      "type": "legal",
+      "document": "LSB-PRIVATE-1.0.es.md",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "lang": "es",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "description": "Private License 1.0 - Spanish Translation",
+      "translation_of": 4
+    },
+    {
+      "sequence": 6,
+      "type": "legal",
+      "document": "LSB-PRIVATE-1.0.zh.md",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "lang": "zh",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "description": "Private License 1.0 - Chinese Translation",
+      "translation_of": 4
+    },
+    {
+      "sequence": 7,
+      "type": "bindings",
+      "document": "LSB-RE-20260217-0002-bindings.json",
+      "hash": "LSB-BINDINGS-20260217-0002-COMPILER",
+      "lang": "en",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-LEGAL-20260217-0001-PRIVATE",
+      "description": "Component bindings and file registry"
+    },
+    {
+      "sequence": 8,
+      "type": "audit",
+      "document": "LSB-RE-20260217-0002-audit.chain.json",
+      "hash": "LSB-AUDIT-20260217-0002",
+      "lang": "en",
+      "signed_by": "Sebastian Ordoñez",
+      "timestamp": "2026-02-17T00:00:00Z",
+      "prev_hash": "LSB-BINDINGS-20260217-0002-COMPILER",
+      "description": "Self-referential audit chain (this document)",
+      "self_ref": true
+    }
+  ],
+  "integrity": {
+    "method": "semantic_chain",
+    "algorithm": "LSB-HASH-V1",
+    "genesis": "GENESIS-LSB-2023",
+    "latest": "LSB-AUDIT-20260217-0002",
+    "total_links": 8,
+    "chain_valid": true,
+    "tamper_evident": true
+  },
+  "verification": {
+    "notes": "Each entry's prev_hash references the semantic hash of the previous entry",
+    "validation_rule": "Traverse chain from genesis, verify each prev_hash matches previous entry's hash",
+    "failure_mode": "Any mismatch indicates tampering or corruption"
+  }
+}

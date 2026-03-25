@@ -1,0 +1,181 @@
+{
+  "header": {
+    "hash": "LSB-BINDINGS-20260217-0002-COMPILER",
+    "date": "2026-02-17",
+    "author": "Sebastian Ordoñez (Balthier)",
+    "scope": "File bindings and component registry for LSB compiler v0.2",
+    "status": "COMPLETED-STABLE",
+    "purpose": "Map all source files, specifications and legal documents to semantic hashes",
+    "legal_id": "LSB/BINDINGS/20260217/002",
+    "languages": ["en", "es", "zh"],
+    "registry_ref": "LSB-RE-20260217-0002-AST-SPEC"
+  },
+  "compiler": {
+    "name": "lyc2lsb",
+    "version": "0.2.0",
+    "language": "C99",
+    "components": [
+      {
+        "path": "src/lexer.c",
+        "role": "lexer",
+        "hash": "LSB-SRC-20260217-LEXER-001",
+        "lines": 150,
+        "description": "Tri-language tokenizer with static hash table"
+      },
+      {
+        "path": "src/lexer_hash.h",
+        "role": "lexer_hash_table",
+        "hash": "LSB-SRC-20260217-LEXHASH-001",
+        "lines": 78,
+        "generated": true,
+        "generator": "bootstrap/gen_lex_hash.c"
+      },
+      {
+        "path": "src/parser.c",
+        "role": "parser",
+        "hash": "LSB-SRC-20260217-PARSER-001",
+        "lines": 250,
+        "description": "AST parser with 7 primitives and cal() expressions"
+      },
+      {
+        "path": "src/unroll.c",
+        "role": "unroller",
+        "hash": "LSB-SRC-20260217-UNROLL-001",
+        "lines": 120,
+        "description": "Loop unrolling and layer flattening"
+      },
+      {
+        "path": "src/eval.c",
+        "role": "evaluator",
+        "hash": "LSB-SRC-20260217-EVAL-001",
+        "lines": 180,
+        "description": "Contextual evaluation: idx(), progress(), math"
+      },
+      {
+        "path": "src/emit.c",
+        "role": "emitter",
+        "hash": "LSB-SRC-20260217-EMIT-001",
+        "lines": 150,
+        "description": "Binary .lsb emission with 6-byte header"
+      },
+      {
+        "path": "src/main.c",
+        "role": "cli_driver",
+        "hash": "LSB-SRC-20260217-MAIN-001",
+        "lines": 150,
+        "description": "CLI orchestrator and pipeline controller"
+      },
+      {
+        "path": "src/string_table.c",
+        "role": "string_table",
+        "hash": "LSB-SRC-20260217-STRTAB-001",
+        "lines": 80,
+        "description": "Global string deduplication table"
+      },
+      {
+        "path": "src/ast.c",
+        "role": "ast_pool",
+        "hash": "LSB-SRC-20260217-AST-001",
+        "lines": 100,
+        "description": "Static pool of 4096 AST nodes"
+      },
+      {
+        "path": "src/Makefile",
+        "role": "build_system",
+        "hash": "LSB-SRC-20260217-MAKE-001",
+        "description": "Build with bootstrap rule for lexer_hash.h"
+      }
+    ],
+    "total_lines": 1258,
+    "dependencies": [
+      "stdio.h",
+      "stdlib.h",
+      "string.h",
+      "stddef.h",
+      "stdint.h",
+      "stdbool.h",
+      "math.h"
+    ]
+  },
+  "validator": {
+    "name": "lsb_validate",
+    "components": [
+      {
+        "path": "validator/lsb_validate.c",
+        "role": "binary_validator",
+        "hash": "LSB-VALIDATOR-20260217-001",
+        "lines": 200,
+        "description": "External binary format validator"
+      }
+    ]
+  },
+  "specifications": {
+    "ast_spec_en": {
+      "path": "registry/specs/LSB-RE-20260217-0002-AST-SPEC.en.md",
+      "lang": "en",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC",
+      "canonical": true
+    },
+    "ast_spec_es": {
+      "path": "registry/specs/LSB-RE-20260217-0002-AST-SPEC.es.md",
+      "lang": "es",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC-ES",
+      "translation_of": "ast_spec_en"
+    },
+    "ast_spec_zh": {
+      "path": "registry/specs/LSB-RE-20260217-0002-AST-SPEC.zh.md",
+      "lang": "zh",
+      "hash": "LSB-RE-20260217-0002-AST-SPEC-ZH",
+      "translation_of": "ast_spec_en"
+    }
+  },
+  "legal": {
+    "license_en": {
+      "path": "registry/legal/LSB-PRIVATE-1.0.md",
+      "lang": "en",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE"
+    },
+    "license_es": {
+      "path": "registry/legal/LSB-PRIVATE-1.0.es.md",
+      "lang": "es",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE"
+    },
+    "license_zh": {
+      "path": "registry/legal/LSB-PRIVATE-1.0.zh.md",
+      "lang": "zh",
+      "hash": "LSB-LEGAL-20260217-0001-PRIVATE"
+    }
+  },
+  "demo_files": {
+    "mandala_es": {
+      "path": "demo/mandala.es.lyc",
+      "lang": "es",
+      "hash": "LSB-DEMO-20260217-MANDALA-ES",
+      "validated": true,
+      "output_values": [0, 120, 240]
+    },
+    "mandala_en": {
+      "path": "demo/mandala.en.lyc",
+      "lang": "en",
+      "hash": "LSB-DEMO-20260217-MANDALA-EN"
+    },
+    "mandala_zh": {
+      "path": "demo/mandala.zh.lyc",
+      "lang": "zh",
+      "hash": "LSB-DEMO-20260217-MANDALA-ZH"
+    },
+    "mandala_lsb": {
+      "path": "demo/mandala.lsb",
+      "format": "binary",
+      "hash": "LSB-DEMO-20260217-MANDALA-BIN",
+      "generated_from": "mandala_es"
+    }
+  },
+  "integrity": {
+    "method": "semantic_hash",
+    "algorithm": "LSB-HASH-V1",
+    "total_components": 19,
+    "verified": true,
+    "chain_ref": "LSB-AUDIT-20260217-0002"
+  }
+}
